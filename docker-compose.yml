@@ -1,0 +1,18 @@
+services:
+  springstudy:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: springstudy
+    tty: true
+    # Spring Boot アプリケーション用のポートマッピング
+    ports:
+      - "8080:8080"  # Spring Boot デフォルトポート
+      - "8081:8081"  # 追加のポート（複数アプリ用）
+    volumes:
+      - type: bind
+        source: ./
+        target: /app
+    # 環境変数（必要に応じて設定）
+    environment:
+      - JAVA_OPTS=-Xmx512m -Xms256m
