@@ -1,0 +1,39 @@
+# Spring Boot設定
+spring:
+  application:
+    name: recipe-api
+  
+  # データベース設定
+  datasource:
+    url: jdbc:mysql://localhost:3306/recipe_db
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # JPA設定
+  jpa:
+    hibernate:
+      ddl-auto: update  # 開発時は create-drop, 本番は validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+  
+  # Jackson設定（JSON）
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: NON_NULL
+
+# サーバー設定
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# ログ設定
+logging:
+  level:
+    com.restapi.recipe: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
