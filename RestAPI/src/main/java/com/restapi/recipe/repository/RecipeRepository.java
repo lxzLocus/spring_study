@@ -11,7 +11,7 @@ import java.util.Optional;
 
 @Repository
 public interface RecipeRepository extends JpaRepository<Recipe, Long> {
-    
+
     // タイトルで検索（部分一致）
     List<Recipe> findByTitleContainingIgnoreCase(String title);
     

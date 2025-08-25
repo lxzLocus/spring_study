@@ -14,14 +14,7 @@ public class RecipeService {
     @Autowired
     private RecipeRepository recipeRepository;
 
-    public List<Recipe> getAllRecipes() {
-        return recipeRepository.findAllByOrderByCreatedAtDesc();
-    }
-
-    public Recipe getRecipeById(Long id) {
-        return recipeRepository.findById(id).orElse(null);
-    }
-
+    //レシピを作成
     public Recipe createRecipe(Recipe recipe) {
         // JSコードと同様のバリデーション
         validateRecipeFields(recipe);
@@ -29,6 +22,17 @@ public class RecipeService {
         return recipeRepository.save(recipe);
     }
 
+    //全レシピ一覧を取得
+    public List<Recipe> getAllRecipes() {
+        return recipeRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    //指定レシピをIDで取得
+    public Recipe getRecipeById(Long id) {
+        return recipeRepository.findById(id).orElse(null);
+    }
+
+    //指定レシピをIDで更新
     public Recipe updateRecipe(Long id, Recipe recipe) {
         // 既存のレシピが存在するかチェック
         if (!recipeRepository.existsById(id)) {
@@ -42,6 +46,7 @@ public class RecipeService {
         return recipeRepository.save(recipe);
     }
 
+    // 指定レシピをIDで削除
     public boolean deleteRecipe(Long id) {
         if (recipeRepository.existsById(id)) {
             recipeRepository.deleteById(id);
@@ -63,27 +68,5 @@ public class RecipeService {
                 "title, making_time, serves, ingredients, cost"
             );
         }
-    }
-    
-    // 検索機能
-    public List<Recipe> searchRecipesByTitle(String title) {
-        return recipeRepository.findByTitleContainingIgnoreCase(title);
-    }
-    
-    public List<Recipe> searchRecipesByIngredients(String ingredients) {
-        return recipeRepository.findByIngredientsContainingIgnoreCase(ingredients);
-    }
-    
-    public List<Recipe> searchRecipesByCostRange(Integer minCost, Integer maxCost) {
-        if (minCost != null && maxCost != null) {
-            return recipeRepository.findByCostBetween(minCost, maxCost);
-        } else if (maxCost != null) {
-            return recipeRepository.findByCostLessThanEqual(maxCost);
-        }
-        return recipeRepository.findAll();
-    }
-    
-    public List<Recipe> searchRecipesWithFilters(String title, String ingredients, Integer maxCost) {
-        return recipeRepository.findRecipesWithFilters(title, ingredients, maxCost);
     }
 }
